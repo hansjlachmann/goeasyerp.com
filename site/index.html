@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GoEasyERP – Open-source ERP for small businesses</title>
-  <meta name="description" content="GoEasyERP is an open-source ERP for small businesses: finance, sales, purchasing, inventory, projects and fixed assets in one system.">
+  <title>GoEasyERP – The Agentic ERP, open source for small businesses</title>
+  <meta name="description" content="GoEasyERP is an open-source ERP for small businesses, with AI agents that turn e-mails into draft sales orders and purchase invoices.">
   <meta name="theme-color" content="#1F2933">
   <link rel="icon" href="/assets/goeasyerp-icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/goeasyerp-icon-180.png">
   <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GoEasyERP">
-  <meta property="og:title" content="GoEasyERP – Open-source ERP for small businesses">
-  <meta property="og:description" content="GoEasyERP is an open-source ERP for small businesses: finance, sales, purchasing, inventory, projects and fixed assets in one system.">
+  <meta property="og:title" content="GoEasyERP – The Agentic ERP, open source for small businesses">
+  <meta property="og:description" content="GoEasyERP is an open-source ERP for small businesses, with AI agents that turn e-mails into draft sales orders and purchase invoices.">
   <link rel="canonical" href="https://goeasyerp.org/">
   <meta property="og:url" content="https://goeasyerp.org/">
   <meta property="og:image" content="https://goeasyerp.org/assets/goeasyerp-share.png">
@@ -48,10 +48,12 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="hero-text">
+        <div class="hero-head">
           <p class="eyebrow">Freedom on business operations software</p>
-          <h1>Open-source ERP for small businesses</h1>
-          <p class="lead">Finance, sales, purchasing, inventory, projects and fixed assets in one system.</p>
+          <h1 class="headline">The <em>Agentic</em> ERP</h1>
+        </div>
+        <div class="hero-text">
+          <p class="lead">Open-source ERP for small businesses, with AI agents running natively on its platform.</p>
           <p class="tagline">No licence fees <span aria-hidden="true">&middot;</span> No vendor lock-in <span aria-hidden="true">&middot;</span> Open-Source <span aria-hidden="true">&middot;</span> You&rsquo;re in control</p>
           <ul class="hero-links">
             <li><a href="https://github.com/hansjlachmann/goeasyerp" target="_blank" rel="noopener noreferrer"><span class="hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Star GoEasyERP on GitHub</a></li>
@@ -65,6 +67,22 @@
             <img src="/assets/screenshots/customer-list.png" width="1530" height="752" alt="The GoEasyERP customer list: a table of customers with number, name, city, phone, balance and sales columns, and a toolbar with New, Edit and Delete and their keyboard shortcuts.">
           </a>
         </figure>
+      </div>
+    </section>
+
+    <section id="ai-agents" aria-labelledby="ai-agents-title">
+      <div class="wrap">
+        <h2 id="ai-agents-title">AI agents that do the typing</h2>
+        <p class="body">An AI agent is a user in GoEasyERP with its own mailbox. It reads each e-mail and its attachments and enters the document for you, following the same business rules as a person. You check the draft and post it. The agents use Claude from Anthropic, with your own API key.</p>
+        <ul class="dash-list two-col">
+          <li><strong>Sales orders from e-mail.</strong> A customer&rsquo;s order becomes a sales order, with prices and discounts taken from GoEasyERP.</li>
+          <li><strong>Purchase invoices from PDFs.</strong> A vendor&rsquo;s invoice becomes a purchase invoice, matched with receipts and compared with the totals.</li>
+          <li><strong>Drafts only.</strong> An agent cannot post, pay, delete, print or send e-mails.</li>
+          <li><strong>Everything is logged.</strong> Each run shows the documents made, the points to review, the whole conversation and the cost.</li>
+          <li><strong>You set the limits.</strong> Roles and skills decide what an agent may use, with a cost limit per day and a dry run before it goes live.</li>
+          <li><strong>Your own skills.</strong> Describe a new kind of work in plain language and choose which tables the agent may read and write.</li>
+        </ul>
+        <p class="body">To read an e-mail, the agent sends it, its attachments and the records it looks up to Anthropic. <a href="https://github.com/hansjlachmann/goeasyerp/blob/main/docs/ai-agents.md" target="_blank" rel="noopener noreferrer">Read the AI agents guide</a>.</p>
       </div>
     </section>
 
@@ -121,7 +139,7 @@
           <li><strong>Resources.</strong> Resources and resource groups, capacity, work types, costs and prices, resource journals.</li>
           <li><strong>Projects.</strong> Projects with phases, tasks and steps, budgets, project journals, and actual-to-budget and billing reports.</li>
           <li><strong>Assets &amp; Depreciation.</strong> Fixed assets, depreciation books and tables, fixed asset journals, insurance and maintenance.</li>
-          <li><strong>Administration.</strong> Multiple companies, users, roles and permissions, job queue, email setup, languages, themes and extension apps.</li>
+          <li><strong>Administration.</strong> Multiple companies, users, roles and permissions, job queue, email setup, AI agents, languages, themes and extension apps.</li>
         </ul>
       </div>
     </section>

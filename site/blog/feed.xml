@@ -6,7 +6,14 @@
     <atom:link href="https://goeasyerp.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>News, release notes and articles from the GoEasyERP project.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 11:59:14 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 11:33:18 +0000</lastBuildDate>
+    <item>
+      <title>AI agents: from e-mail to draft order and invoice</title>
+      <link>https://goeasyerp.org/blog/ai-agents/</link>
+      <guid isPermaLink="true">https://goeasyerp.org/blog/ai-agents/</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <description>GoEasyERP now has AI agents that read their mailbox and enter sales orders and purchase invoices as drafts for you to check and post.</description>
+    </item>
     <item>
       <title>New: the GoEasyERP extension for VS Code</title>
       <link>https://goeasyerp.org/blog/vscode-extension/</link>
