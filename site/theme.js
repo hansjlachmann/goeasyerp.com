@@ -25,6 +25,18 @@
     label();
   });
 
+  // close the header's drop-down menu on a click outside it, or on Escape
+  document.addEventListener("click", function (event) {
+    var open = document.querySelector(".nav-menu[open]");
+    if (open && !open.contains(event.target)) open.open = false;
+  });
+  document.addEventListener("keydown", function (event) {
+    var open = document.querySelector(".nav-menu[open]");
+    if (!open || event.key !== "Escape") return;
+    open.open = false;
+    open.querySelector("summary").focus();
+  });
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", label);
   else label();
 })();

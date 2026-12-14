@@ -255,3 +255,14 @@ html[data-theme] .theme-toggle{display:inline-flex}
 
 /* space between the intro, the list and the note */
 #ai-agents .dash-list{margin-block:1.75rem}
+
+/* GitHub repository menu in the top bar; add a repository as a new list item in each page's header */
+.nav-menu{position:relative}
+.nav-menu summary{cursor:pointer;list-style:none}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu summary::after{content:"";display:inline-block;margin-left:.35rem;vertical-align:middle;border:.28em solid transparent;border-top-color:currentColor;border-bottom-width:0}
+.nav-menu ul{position:absolute;top:calc(100% + .5rem);right:0;margin:0;padding:.4rem 0;list-style:none;background:var(--slate);border:1px solid rgba(138,150,163,.35);border-radius:.5rem;box-shadow:0 12px 32px rgba(0,0,0,.3);white-space:nowrap;z-index:15}
+.nav-menu li a{display:block;padding:.4rem 1rem;color:var(--white);font-weight:600;font-size:.9375rem;text-decoration:none}
+.nav-menu li a:hover{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:.3rem}
+/* on narrow screens the bar wraps, so anchor the menu to the header to keep it on screen */
+@media (max-width:50rem){.nav-menu{position:static}.nav-menu ul{top:100%;left:1rem;right:auto}}
