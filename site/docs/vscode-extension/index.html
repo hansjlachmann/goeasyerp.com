@@ -114,10 +114,10 @@
 <tr><th scope="row"><code>translations/&lt;language&gt;/</code></th><td>The app's texts</td></tr>
 </tbody>
 </table>
-<p>Create the table extension with the snippet <code>ge-tableext</code> (<kbd>Ctrl</kbd>+<kbd>Space</kbd>).</p>
+<p>Create the table extension with the snippet <code>ge-tableext-text</code> (<kbd>Ctrl</kbd>+<kbd>Space</kbd>). If the GoEasyERP commands and snippets are missing, the folder is not trusted: choose <strong>Manage</strong> in the Restricted Mode banner and trust it.</p>
 <p class="note"><strong>Remember your prefix: the app's field names must start with it.</strong> In this guide the prefix is <code>ma</code>, so the field is named <code>ma_description</code>. Use your own prefix in <code>name</code> and <code>db_name</code>, and the same name in the page file.</p>
 <p class="file-name"><code>tables/18-customer.extend.yaml</code></p>
-<div class="code"><pre><code>extends_table: 18
+<div class="code"><pre><code>extends_table: Customer
 fields:
   - name: ma_description
     no: 50000
@@ -126,9 +126,10 @@ fields:
     length: 100
     caption: Description</code></pre></div>
 <figure class="doc-fig"><a href="/assets/docs/vscode-extension/table-extension.png" target="_blank"><img src="/assets/docs/vscode-extension/table-extension.png" width="773" height="406" alt="VS Code with the Explorer and the Customer table extension file that adds a description field" loading="lazy"></a></figure>
-<p>Then show the field on the Customer Card:</p>
+<p class="note">With GoEasyERP 0.1.219 or newer the snippets write the names of the table and the page, as above. The numbers (18 and 21) work too. An app that uses names needs <code>min_version</code> 0.1.219 or newer in its <code>application.yaml</code>.</p>
+<p>Then show the field on the Customer Card with the snippet <code>ge-pagefield</code>:</p>
 <p class="file-name"><code>pages/21-customer-card.extend.yaml</code></p>
-<div class="code"><pre><code>extends: 21
+<div class="code"><pre><code>extends: Customer Card
 layout:
   sections:
     - name: General
@@ -137,14 +138,20 @@ layout:
           after: name</code></pre></div>
 <figure class="doc-fig"><a href="/assets/docs/vscode-extension/page-extension.png" target="_blank"><img src="/assets/docs/vscode-extension/page-extension.png" width="857" height="414" alt="VS Code with the Customer Card page extension file that places the field after the name" loading="lazy"></a></figure>
 <p>Each field needs a number of the app's series that no other field uses (<strong>GoEasyERP: Next Free Field No.</strong>).</p>
+<p>While you type, <kbd>Ctrl</kbd>+<kbd>Space</kbd> offers tables, pages and fields by name, and an unknown or misspelled key is underlined (the underlining needs GoEasyERP 0.1.195 or newer). Both need <strong>Download Base</strong>.</p>
+<p>A file in <code>tables/</code>, <code>pages/</code> or <code>menus/</code> must end in <code>.extend.yaml</code>, and a file in <code>custom/tables/</code> or <code>custom/pages/</code> in <code>.yaml</code>. A wrongly named file is left out of the app without an error; the extension warns about it under <strong>View &gt; Problems</strong>.</p>
 
-<h2 id="publish">5. Publish</h2>
+<h2 id="translations">5. Update the translations</h2>
+<p>Run <strong>GoEasyERP: Update Translations</strong> before you publish. A page shows its captions from the files in <code>translations/</code>, not from <code>caption:</code> in the definition. Without this step the new field shows a key instead of its label.</p>
+<p>The command adds the texts that are missing and never changes a text that is there. Texts in languages other than English start in English, marked <code># translate</code>. Run it again whenever you add a table, field, page or menu entry.</p>
+
+<h2 id="publish">6. Publish</h2>
 <p>Press <kbd>F5</kbd> (<kbd>Ctrl</kbd>+<kbd>F5</kbd>: without opening the browser). The extension compiles the app, publishes it, shows the build log and opens the browser.</p>
 <figure class="doc-fig"><a href="/assets/docs/vscode-extension/publish-output.png" target="_blank"><img src="/assets/docs/vscode-extension/publish-output.png" width="1519" height="205" alt="VS Code output panel with the build log while the app is being published" loading="lazy"></a></figure>
-<p>The field is on the Customer Card. The first publish takes a few minutes; later changes of the app's code are typically live in about half a minute. <kbd>F5</kbd> publishes to development servers only.</p>
+<p>The field is on the Customer Card. The first publish takes a few minutes. After that, publishing typically takes about a minute with GoEasyERP 0.1.221 or newer, depending on the computer and on what changed. <kbd>F5</kbd> publishes to development servers only. The extension asks before it sends a password over plain <code>http</code> to another computer.</p>
 <figure class="doc-fig"><a href="/assets/docs/vscode-extension/customer-card.png" target="_blank"><img src="/assets/docs/vscode-extension/customer-card.png" width="995" height="522" alt="Customer Card with the new field filled in, below the customer number" loading="lazy"></a></figure>
 
-<h2 id="own-table">6. A table of your own</h2>
+<h2 id="own-table">7. A table of your own</h2>
 <ol>
 <li><code>custom/tables/50000-group.yaml</code>: snippet <code>ge-table</code>.</li>
 <li><code>custom/pages/50000-groups.yaml</code>: snippet <code>ge-list</code>; <code>source_table</code> is the table's name.</li>
@@ -152,11 +159,54 @@ layout:
 <li><kbd>F5</kbd>, then open <strong>Sales</strong> in the main menu.</li>
 </ol>
 
+<h2 id="debugging">Debugging</h2>
+<p>Debugging needs a server on this computer and a GoEasyERP version newer than 0.1.225.</p>
+<p>A new app has two configurations, <strong>Local container</strong> and <strong>Local container (DEBUG)</strong>. Choose one under <strong>Run and Debug</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>); <kbd>F5</kbd> uses the selected one.</p>
+<p>In an existing app, add <code>"debug": true</code> to a configuration in <code>.vscode/launch.json</code>:</p>
+<div class="code"><pre><code>{
+  "type": "goeasyerp",
+  "request": "launch",
+  "name": "Local container (DEBUG)",
+  "server": "http://localhost:8080",
+  "company": "main",
+  "user": "ADMIN",
+  "openBrowser": true,
+  "debug": true
+}</code></pre></div>
+<p>The names are <code>server</code> and <code>openBrowser</code>; other names are refused.</p>
+<p>Set a breakpoint in the app's Go files or in the base application's, then press <kbd>F5</kbd>.</p>
+<ul>
+<li>While the program is stopped at a breakpoint, the whole server waits, the browser too.</li>
+<li>While the program runs, <kbd>F5</kbd> publishes again. <kbd>Shift</kbd>+<kbd>F5</kbd> detaches. <kbd>Ctrl</kbd>+<kbd>F5</kbd> never debugs.</li>
+<li><code>"breakOnError": true</code> also stops where an error is made, including errors the code handles itself. It needs a GoEasyERP version newer than 0.1.227.</li>
+</ul>
+
+<h2 id="upgrade">Upgrading the local container</h2>
+<p><strong>GoEasyERP: Upgrade Local Container</strong> moves the container to a newer GoEasyERP version and keeps its database and password. The database cannot be moved back to the older version.</p>
+<ol>
+<li>Set the new version in the app's <code>go.mod</code> (and <code>min_version</code> if the app needs it).</li>
+<li>Run <strong>Download Base</strong>.</li>
+<li>Press <kbd>F5</kbd>.</li>
+</ol>
+
+<h2 id="production-copy">A copy of production</h2>
+<p><strong>GoEasyERP: Load Production Copy</strong> loads a <code>pg_dump -Fc</code> dump into a running local container. It needs GoEasyERP 0.1.225 or newer.</p>
+<p class="note"><strong>Warning:</strong> it replaces that container's database.</p>
+<p>Before the server starts, jobs are put On Hold, users without SUPER are deactivated, API tokens are revoked, and e-mail and AI agents are switched off.</p>
+<p>The copy holds real data: keep the dump outside the app's folder, never copy production's <code>prod.env</code> or its keys, and remove the container and the dump when you are done.</p>
+
 <h2 id="commands">Other commands</h2>
 <table class="wrap-cells">
 <thead><tr><th scope="col">Command or key</th><th scope="col">Does</th></tr></thead>
 <tbody>
 <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></th><td>Compiles and checks the app; publishes nothing</td></tr>
+<tr><th scope="row">GoEasyERP: Update Translations</th><td>Creates the translation files and adds the texts they miss</td></tr>
+<tr><th scope="row">GoEasyERP: Download Base</th><td>Fetches the base application's source for the server's version, for lists, checks and go-to-definition</td></tr>
+<tr><th scope="row">GoEasyERP: Upgrade Local Container</th><td>Moves the container to a newer version, keeping its database</td></tr>
+<tr><th scope="row">GoEasyERP: Restart Server</th><td>Restarts the server of a local container</td></tr>
+<tr><th scope="row">GoEasyERP: Load Production Copy</th><td>Replaces a local container's database with a production dump, made safe</td></tr>
+<tr><th scope="row">GoEasyERP: Next Free Object No. / Field No.</th><td>Inserts the next free number of the app's number series</td></tr>
+<tr><th scope="row">GoEasyERP: Open in Browser</th><td>Opens the server's start page</td></tr>
 <tr><th scope="row">GoEasyERP: Unpublish App</th><td>Removes the app from the development server</td></tr>
 <tr><th scope="row">GoEasyERP: Package App</th><td>Writes the app's .zip for an installation</td></tr>
 <tr><th scope="row">GoEasyERP: Stop / Start Local Container</th><td>Stops and starts the container</td></tr>
@@ -167,7 +217,13 @@ layout:
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
-<li>A snippet is not offered: the file is in another folder than the snippet belongs to (<code>ge-table</code> needs <code>custom/tables/</code>, <code>ge-tableext</code> needs <code>tables/</code>).</li>
+<li>The GoEasyERP commands are missing: VS Code may show <strong>Restricted Mode</strong>. The extension does not run in a folder that is not trusted. Choose <strong>Manage</strong> in the banner and trust the folder.</li>
+<li>A snippet is not offered: the file is in another folder than the snippet belongs to (<code>ge-table</code> needs <code>custom/tables/</code>, <code>ge-tableext-text</code> needs <code>tables/</code>), or a file in <code>tables/</code>, <code>pages/</code> or <code>menus/</code> does not end in <code>.extend.yaml</code>.</li>
+<li>A list is empty or not offered: run <strong>GoEasyERP: Download Base</strong>, and check that the cursor is after the key, on the same line.</li>
+<li>No underlines and no keys offered: the base must be 0.1.195 or newer. Run <strong>Download Base</strong>, then reopen the file.</li>
+<li>A field shows a key instead of its label: run <strong>GoEasyERP: Update Translations</strong> and publish again.</li>
+<li>&ldquo;The app requires base &hellip;, but &hellip; runs &hellip;&rdquo;: the server in <code>launch.json</code> is older than the app needs. Change <code>server</code>, or run <strong>Upgrade Local Container</strong>.</li>
+<li>The server stopped answering after VS Code was closed at a breakpoint: run <strong>GoEasyERP: Restart Server</strong>.</li>
 <li>Docker cannot be reached: start Docker, and check that your user may use it.</li>
 <li>Anything else: <strong>GoEasyERP: Show Output</strong>, and report it on <a href="https://github.com/hansjlachmann/goeasyerp-vscode/issues" rel="noopener">GitHub</a>.</li>
 </ul>
