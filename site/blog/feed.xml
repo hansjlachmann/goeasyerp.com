@@ -6,7 +6,14 @@
     <atom:link href="https://goeasyerp.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>News, release notes and articles from the GoEasyERP project.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 11:33:18 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:57:18 +0000</lastBuildDate>
+    <item>
+      <title>Agent skills: let your coding agent write GoEasyERP apps</title>
+      <link>https://goeasyerp.org/blog/agent-skills/</link>
+      <guid isPermaLink="true">https://goeasyerp.org/blog/agent-skills/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A skill for coding agents that knows how to write, change and test a GoEasyERP extension app: tables, pages, texts, Go business logic and tests.</description>
+    </item>
     <item>
       <title>AI agents: from e-mail to draft order and invoice</title>
       <link>https://goeasyerp.org/blog/ai-agents/</link>
