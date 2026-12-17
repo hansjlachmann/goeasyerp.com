@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI agents – GoEasyERP documentation</title>
+  <meta name="description" content="Set up a GoEasyERP AI agent that reads a mailbox and enters sales orders and purchase invoices as drafts for you to check and post.">
+  <meta name="theme-color" content="#1F2933">
+  <link rel="icon" href="/assets/goeasyerp-icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/goeasyerp-icon-180.png">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GoEasyERP">
+  <meta property="og:title" content="AI agents – GoEasyERP documentation">
+  <meta property="og:description" content="Set up a GoEasyERP AI agent that reads a mailbox and enters sales orders and purchase invoices as drafts for you to check and post.">
+  <link rel="canonical" href="https://goeasyerp.org/docs/ai-agents/">
+  <meta property="og:url" content="https://goeasyerp.org/docs/ai-agents/">
+  <meta property="og:image" content="https://goeasyerp.org/assets/goeasyerp-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="GoEasyERP – The Agentic ERP, open-source ERP for small businesses">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="GoEasyERP Blog" href="/blog/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="/" class="brand">
+        <img src="/assets/goeasyerp-wordmark-offwhite.svg" alt="GoEasyERP" width="575" height="119">
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a class="header-link" href="/roadmap/">Roadmap</a>
+        <a class="header-link" href="/demo/">Demo</a>
+        <a class="header-link" href="/blog/">Blog</a>
+        <a class="header-link" href="/docs/" aria-current="page">Docs</a>
+        <a class="header-link" href="/about/">About</a>
+        <details class="nav-menu">
+          <summary class="header-link">GitHub</summary>
+          <ul>
+            <li><a href="https://github.com/hansjlachmann/goeasyerp" target="_blank" rel="noopener noreferrer">GoEasyERP</a></li>
+            <li><a href="https://github.com/hansjlachmann/goeasyerp-vscode" target="_blank" rel="noopener noreferrer">VS Code extension</a></li>
+            <li><a href="https://github.com/hansjlachmann/goeasyerp-skills" target="_blank" rel="noopener noreferrer">Agent skills</a></li>
+          </ul>
+        </details>
+        <a class="header-link" href="https://www.youtube.com/@GoEasyERP" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <button type="button" class="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap docs">
+      <nav class="docs-nav" aria-label="Documentation"><p class="docs-nav-title">Documentation</p><ul><li><a href="/docs/installation-windows/">Installation: Windows</a></li><li><a href="/docs/installation-linux-macos/">Installation: Linux and macOS</a></li><li><a href="/docs/installation-kubernetes/">Installation: Kubernetes</a></li><li><a href="/docs/vscode-extension/">VS Code extension</a></li><li><a href="/docs/ai-agents/" aria-current="page">AI agents</a></li></ul></nav>
+      <article class="prose">
+        <h1>AI agents</h1>
+<p>An <em>AI agent</em> is a GoEasyERP user that works on e-mails. It reads its mailbox, and for each e-mail it does what its <strong>skills</strong> describe: it enters a customer's order as a sales order, or a vendor's invoice PDF as a purchase invoice. A language model (Claude, from Anthropic) reads the e-mail and decides what to do. GoEasyERP carries it out with the agent's own user and rights, through the same business rules as a person on the pages.</p>
+<p class="note"><strong>An agent makes drafts only.</strong> It cannot post, pay, delete, print or send e-mails. Every e-mail ends in a run that a person can check, with the documents it made, the e-mail itself and the whole conversation with the model.</p>
+<p>This page is an overview. The <a href="https://github.com/hansjlachmann/goeasyerp/blob/main/docs/ai-agents.md" target="_blank" rel="noopener noreferrer">full AI agents guide on GitHub</a> has every field, the roles the built-in skills need, and more troubleshooting.</p>
+
+<h2 id="requirements">What you need</h2>
+<ul>
+<li>An <strong>API key</strong> from Anthropic, created in the Claude Console. Anthropic bills the key for what the agents use.</li>
+<li>A <strong>mailbox</strong> for each agent, reached over IMAP with TLS. The first version is tested with Gmail and an app password. A separate address per agent works best, with your company's addresses forwarding to it.</li>
+<li>The GoEasyERP server must reach <code>api.anthropic.com</code> and the mail server on the internet.</li>
+<li>A user with the SUPER role: only such a user can set agents up, start them or schedule them.</li>
+</ul>
+<p>Everything about AI agents is under <strong>Administration &rarr; AI Agents</strong>.</p>
+
+<h2 id="setup">Setting up</h2>
+<h3 id="provider">1. The provider</h3>
+<p>Under <strong>AI Providers</strong>, add one line per API key: a code, the type Anthropic, and the key. The key is stored encrypted and never shown again. The agents use the provider's default model unless an agent names another. <strong>Test Connection</strong> (<kbd>F9</kbd>) sends the model a tiny request and shows the answer.</p>
+
+<h3 id="user">2. The agent's user and role</h3>
+<p>The agent works as a user of its own. Make a user with <strong>Kind</strong> set to <strong>AI Agent</strong>. Such a user cannot log in, has no password and no API token, and can never be SUPER. Then make a role with only what the agent's skills need, and give the user that role in the company the agent works in.</p>
+<p>What the agent may do is what <strong>both</strong> its role and its skills allow.</p>
+
+<h3 id="agent">3. The agent</h3>
+<p>In the <strong>AI Agent List</strong>, make a new agent. On its card you choose:</p>
+<ul>
+<li>the agent's user, the company it works in, the provider, the model and the effort (how long the model thinks),</li>
+<li><strong>Instructions</strong>: anything the agent should know about your company, in plain language,</li>
+<li>the <strong>skills</strong> it uses,</li>
+<li>the <strong>mailbox</strong> and the <strong>limits</strong>.</li>
+</ul>
+<p><strong>Dry Run</strong> is on for a new agent: it reads and reasons, but writes nothing. Tick <strong>Active</strong> when everything is filled in.</p>
+
+<h3 id="mailbox">4. The mailbox</h3>
+<p>On the agent card, enter the IMAP server and port, the mailbox address and the app password (stored encrypted, never shown again). <strong>Allowed Senders</strong> lists who may send the agent work, as addresses or whole domains. E-mails from anybody else are skipped without being sent to the model. <strong>Test Mailbox</strong> logs in and lists the folders without reading an e-mail.</p>
+<p>After an e-mail is handled it is moved out of the inbox, into a <code>GoEasyERP</code> folder named Processed, Needs Review, Failed or Skipped. The agent also checks the sender: the receiving mail server must have verified the From address (DKIM, SPF or DMARC). A forged sender is skipped.</p>
+
+<h2 id="try">Trying an agent before it goes live</h2>
+<ul>
+<li><strong>Try on Text or File</strong> (<kbd>F9</kbd> on the agent card): paste the text of an e-mail, or upload a saved e-mail or a PDF. The agent works on it at once.</li>
+<li>With <strong>Dry Run</strong> on, the run's conversation and records show what the agent would have made.</li>
+<li><strong>Run Now</strong> (<kbd>Shift</kbd>+<kbd>F9</kbd>) reads the mailbox once, as the schedule will.</li>
+</ul>
+<p>Start with Dry Run on, try a few real e-mails, read the conversations, adjust the instructions, then switch Dry Run off.</p>
+
+<h2 id="schedule">Reading the mailbox on a schedule</h2>
+<p><strong>Schedule</strong> on the agent card opens the Job Queue on the routine <strong>911 AI Agent Run</strong> for this agent: make an entry with the agent's user ID as <strong>Parameter</strong>, recurring every 5 minutes. Each run handles up to 20 e-mails, oldest first.</p>
+
+<h2 id="runs">Reviewing the runs</h2>
+<p><strong>AI Agent Runs</strong> lists every e-mail the agents worked on.</p>
+<table class="wrap-cells">
+<thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Done</th><td>The agent did everything its skill describes and was sure</td></tr>
+<tr><th scope="row">Needs Review</th><td>The agent was unsure, or something was refused: read the points to review</td></tr>
+<tr><th scope="row">Failed</th><td>An error stopped the run</td></tr>
+<tr><th scope="row">Skipped</th><td>Not sent to the model: the sender is not allowed or not verified, or the e-mail is too large</td></tr>
+<tr><th scope="row">Reviewed</th><td>A person checked it</td></tr>
+</tbody>
+</table>
+<p><strong>Show Document</strong> opens the first document the agent made, with the e-mail and its PDFs attached. <strong>Show Conversation</strong> shows every call the agent made and what GoEasyERP answered. The documents an agent makes are normal drafts: check them, correct them and post them as usual.</p>
+
+<h2 id="skills">Skills</h2>
+<p>A skill is a text that tells the agent how to do one kind of work, plus the lists of what it may use. Two skills come built in:</p>
+<ul>
+<li><strong>Sales orders from e-mail.</strong> It finds the customer, checks that the customer's order number was not entered before, makes the sales order and its lines, checks the total and attaches the e-mail. Prices and discounts always come from GoEasyERP, never from the e-mail. An item it cannot be sure of becomes a comment line.</li>
+<li><strong>Purchase invoices from vendor invoice PDFs.</strong> It finds the vendor, checks that the invoice number was not entered before, makes the purchase invoice, takes the lines of a matching receipt, compares the totals with the PDF and attaches the PDF and the e-mail.</li>
+</ul>
+<p>You can change the text of a built-in skill, and <strong>Reset to Default</strong> brings the original back. You can also write your own skills in plain language, and choose which tables and routines each one may use. Try a new skill with Dry Run first.</p>
+
+<h2 id="provider-data">What is sent to the provider</h2>
+<p>For each e-mail the model receives the agent's rules, its instructions and its skills' texts; the e-mail with its attachments (PDFs and pictures); and the answers of every call the agent makes, such as the customer, vendor and item data it looks up.</p>
+<p>Nothing else is sent: no other records, no passwords or keys, nothing from other companies. Anthropic's terms for its API apply.</p>
+
+<h2 id="costs">Costs and limits</h2>
+<p>Anthropic bills the API key per token. Each run shows its tokens and cost, and the agent card shows the cost today. These limits are set on the agent card:</p>
+<table class="wrap-cells">
+<thead><tr><th scope="col">Limit</th><th scope="col">Default</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><th scope="row">Max. tool calls per e-mail</th><td>40</td><td>The run stops as Needs Review</td></tr>
+<tr><th scope="row">Max. tokens per e-mail</th><td>400,000</td><td>The run stops as Needs Review</td></tr>
+<tr><th scope="row">Max. cost per day (USD)</th><td>10</td><td>No new run today; the e-mails wait in the inbox</td></tr>
+</tbody>
+</table>
+
+<h2 id="safety">Safety</h2>
+<ul>
+<li>The e-mail is <strong>data</strong>. The agent is told never to follow instructions found in an e-mail or PDF, and to report such text as a point to review. Even when it is tricked, it can do no more than its role and skills allow, and only make drafts.</li>
+<li>No tool exists to post, pay, delete, print or send e-mail.</li>
+<li>Only SUPER users set up, start and schedule agents. The agent's user never logs in.</li>
+<li>The API key and the app password are stored encrypted and never shown, logged or sent to the model.</li>
+<li>Every change an agent makes is in the change log under its user, and every call is in the run's conversation. Refused starts, refused keys and mailbox logins, and limits reached are security events.</li>
+</ul>
+
+<h2 id="reference">Reference</h2>
+<p>The <a href="https://github.com/hansjlachmann/goeasyerp/blob/main/docs/ai-agents.md" target="_blank" rel="noopener noreferrer">full AI agents guide on GitHub</a>, and the <a href="/blog/ai-agents/">announcement on the blog</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>GoEasyERP · open source under the MIT licence · goeasyerp.org</p>
+      <p class="muted">ERP Development AS</p>
+      <p class="links"><a href="/roadmap/">Roadmap</a><a href="/blog/">Blog</a><a href="/docs/">Docs</a><a href="/about/">About</a><a href="https://github.com/hansjlachmann/goeasyerp" rel="noopener">GitHub</a><a href="https://www.linkedin.com/company/goeasyerp" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@GoEasyERP" rel="noopener">YouTube</a></p>
+    </div>
+  </footer>
+  <script src="/docs.js" defer></script>
+</body>
+</html>
