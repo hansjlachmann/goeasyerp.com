@@ -23,6 +23,63 @@
   <link rel="alternate" type="application/rss+xml" title="GoEasyERP Blog" href="/blog/feed.xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://goeasyerp.org/#organization",
+      "name": "ERP Development AS",
+      "url": "https://goeasyerp.org/",
+      "email": "contact@goeasyerp.org",
+      "logo": "https://goeasyerp.org/assets/goeasyerp-icon-180.png",
+      "sameAs": [
+        "https://github.com/hansjlachmann/goeasyerp",
+        "https://www.linkedin.com/company/goeasyerp",
+        "https://www.youtube.com/@GoEasyERP"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://goeasyerp.org/#website",
+      "name": "GoEasyERP",
+      "url": "https://goeasyerp.org/",
+      "publisher": {
+        "@id": "https://goeasyerp.org/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://goeasyerp.org/#software",
+      "name": "GoEasyERP",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, Windows, macOS (container images for amd64 and arm64)",
+      "description": "GoEasyERP is an open-source ERP for small businesses, with AI agents that turn e-mails into draft sales orders and purchase invoices.",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "inLanguage": [
+        "en",
+        "da",
+        "nb"
+      ],
+      "sameAs": "https://github.com/hansjlachmann/goeasyerp",
+      "publisher": {
+        "@id": "https://goeasyerp.org/#organization"
+      },
+      "author": {
+        "@id": "https://goeasyerp.org/#organization"
+      },
+      "screenshot": "https://goeasyerp.org/assets/screenshots/main-menu.png"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -212,7 +269,7 @@
     <div class="wrap">
       <p>GoEasyERP · open source under the MIT licence · goeasyerp.org</p>
       <p class="muted">ERP Development AS</p>
-      <p class="links"><a href="/roadmap/">Roadmap</a><a href="/blog/">Blog</a><a href="/docs/">Docs</a><a href="/about/">About</a><a href="https://github.com/hansjlachmann/goeasyerp" rel="noopener">GitHub</a><a href="https://www.linkedin.com/company/goeasyerp" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@GoEasyERP" rel="noopener">YouTube</a></p>
+      <p class="links"><a href="/roadmap/">Roadmap</a><a href="/blog/">Blog</a><a href="/docs/">Docs</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="https://github.com/hansjlachmann/goeasyerp" rel="noopener">GitHub</a><a href="https://www.linkedin.com/company/goeasyerp" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@GoEasyERP" rel="noopener">YouTube</a></p>
     </div>
   </footer>
   <dialog id="viewer" class="viewer" aria-label="Screenshots">

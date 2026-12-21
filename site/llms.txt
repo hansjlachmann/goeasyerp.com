@@ -1,0 +1,40 @@
+# GoEasyERP
+
+> GoEasyERP is an open-source (MIT) ERP for small businesses, by ERP Development AS. A single Go program with a SvelteKit interface, running on PostgreSQL or SQLite, on Linux, Windows or macOS, with container images for amd64 and arm64. It covers general ledger, sales, purchases, items and inventory, resources, projects, fixed assets and administration, and has AI agents that turn e-mails into draft documents. Status: alpha. The software is free; the company offers consulting and support.
+
+## Start here
+- [Home](https://goeasyerp.org/): what GoEasyERP is and covers
+- [FAQ](https://goeasyerp.org/faq/): cost, hosting, requirements, languages, data
+- [Live demo](https://goeasyerp.org/demo/): try it with sample data
+- [Roadmap](https://goeasyerp.org/roadmap/): what is built and what is planned
+
+## Docs
+- [Installation: Kubernetes](https://goeasyerp.org/docs/installation-kubernetes/): manifests, an Ingress and nightly backups
+- [Installation: Linux and macOS](https://goeasyerp.org/docs/installation-linux-macos/): try it on your own computer, or run it on a server with HTTPS and backups
+- [Installation: Windows](https://goeasyerp.org/docs/installation-windows/): Windows 10 and 11 with Docker Desktop, and Windows Server
+- [VS Code extension](https://goeasyerp.org/docs/vscode-extension/): write an extension app and publish it to a local container
+- [AI agents](https://goeasyerp.org/docs/ai-agents/): set up an agent that enters sales orders and purchase invoices from e-mail as drafts
+
+## Source code
+- [GoEasyERP on GitHub](https://github.com/hansjlachmann/goeasyerp)
+- [Extension app template](https://github.com/hansjlachmann/goeasyerp-app-template)
+- [VS Code extension](https://github.com/hansjlachmann/goeasyerp-vscode)
+- [Agent skills](https://github.com/hansjlachmann/goeasyerp-skills)
+
+## Optional
+- [Agent skills: let your coding agent write GoEasyERP apps](https://goeasyerp.org/blog/agent-skills/): 16 December 2026
+- [AI agents: from e-mail to draft order and invoice](https://goeasyerp.org/blog/ai-agents/): 7 December 2026
+- [New: the GoEasyERP extension for VS Code](https://goeasyerp.org/blog/vscode-extension/): 28 November 2026
+- [Security is our highest concern: one week of security work on GoEasyERP](https://goeasyerp.org/blog/one-week-of-security-work/): 27 November 2026
+- [Install GoEasyERP on Linux](https://goeasyerp.org/blog/install-on-linux/): 25 November 2026
+- [Install GoEasyERP on Windows](https://goeasyerp.org/blog/install-on-windows/): 23 November 2026
+- [Cloud ERP and vendor lock-in vs open-source ERP](https://goeasyerp.org/blog/cloud-erp-vs-open-source/): 19 November 2026
+- [GoEasyERP in 4 minutes](https://goeasyerp.org/blog/goeasyerp-in-4-minutes/): 16 November 2026
+- [What the MIT licence means for GoEasyERP](https://goeasyerp.org/blog/mit-licence/): 15 November 2026
+- [The live demo runs on a Raspberry Pi 5](https://goeasyerp.org/blog/demo-on-raspberry-pi/): 11 November 2026
+- [Change the theme and background in GoEasyERP](https://goeasyerp.org/blog/themes-and-backgrounds/): 11 November 2026
+- [Run GoEasyERP on your Windows workstation](https://goeasyerp.org/blog/run-on-windows/): 11 November 2026
+- [The GoEasyERP live demo is open](https://goeasyerp.org/blog/live-demo-is-open/): 11 November 2026
+
+## Contact
+- contact@goeasyerp.org: consulting, support and pilot customers
