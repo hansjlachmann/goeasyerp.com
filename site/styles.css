@@ -266,3 +266,6 @@ html[data-theme] .theme-toggle{display:inline-flex}
 .nav-menu li a:hover{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:.3rem}
 /* on narrow screens the bar wraps, so anchor the menu to the header to keep it on screen */
 @media (max-width:50rem){.nav-menu{position:static}.nav-menu ul{top:100%;left:1rem;right:auto}}
+
+/* snippet folders such as custom/reports/ must not break inside the word */
+.prose .snippets td code{white-space:nowrap}

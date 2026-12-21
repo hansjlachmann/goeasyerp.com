@@ -62,7 +62,7 @@
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>Visual Studio Code 1.136 or newer.</li>
-<li>Docker: Docker Desktop on Windows and macOS, Docker Engine with Compose on Linux.</li>
+<li>Docker: Docker Desktop on Windows and macOS, Docker Engine with Compose on Linux. Docker Engine 28 or newer: with an older one, other computers on your network can reach the debugger.</li>
 <li>On Windows: Docker Desktop with WSL 2, running Linux containers.</li>
 <li>Go is not needed: the extension provides it.</li>
 </ul>
@@ -111,7 +111,7 @@
 <tr><th scope="row"><code>tables/</code></th><td>Fields on base tables</td></tr>
 <tr><th scope="row"><code>pages/</code></th><td>Fields, sections and buttons on base pages</td></tr>
 <tr><th scope="row"><code>menus/</code></th><td>Main menu entries</td></tr>
-<tr><th scope="row"><code>custom/tables/</code>, <code>custom/pages/</code></th><td>The app's own tables and pages</td></tr>
+<tr><th scope="row"><code>custom/tables/</code>, <code>custom/pages/</code>, <code>custom/reports/</code></th><td>The app's own tables, pages and report layouts</td></tr>
 <tr><th scope="row"><code>translations/&lt;language&gt;/</code></th><td>The app's texts</td></tr>
 </tbody>
 </table>
@@ -140,14 +140,46 @@ layout:
 <figure class="doc-fig"><a href="/assets/docs/vscode-extension/page-extension.png" target="_blank"><img src="/assets/docs/vscode-extension/page-extension.png" width="857" height="414" alt="VS Code with the Customer Card page extension file that places the field after the name" loading="lazy"></a></figure>
 <p>Each field needs a number of the app's series that no other field uses (<strong>GoEasyERP: Next Free Field No.</strong>).</p>
 <p>While you type, <kbd>Ctrl</kbd>+<kbd>Space</kbd> offers tables, pages and fields by name, and an unknown or misspelled key is underlined (the underlining needs GoEasyERP 0.1.195 or newer). Both need <strong>Download Base</strong>.</p>
-<p>A file in <code>tables/</code>, <code>pages/</code> or <code>menus/</code> must end in <code>.extend.yaml</code>, and a file in <code>custom/tables/</code> or <code>custom/pages/</code> in <code>.yaml</code>. A wrongly named file is left out of the app without an error; the extension warns about it under <strong>View &gt; Problems</strong>.</p>
+<p>A file in <code>tables/</code>, <code>pages/</code> or <code>menus/</code> must end in <code>.extend.yaml</code>, and a file in <code>custom/tables/</code>, <code>custom/pages/</code> or <code>custom/reports/</code> in <code>.yaml</code>. A wrongly named file is left out of the app without an error; the extension warns about it under <strong>View &gt; Problems</strong>.</p>
+<p>The file of a new table, page or report layout must also start with its number, for example <code>custom/tables/50000-loyalty-tier.yaml</code>. From GoEasyERP 0.1.236 the build refuses other names, and the extension warns about them under <strong>View &gt; Problems</strong>.</p>
+
+<h3 id="snippets">Snippets</h3>
+<p>Type the start of a name in a file of your app and press <kbd>Ctrl</kbd>+<kbd>Space</kbd>. The snippets fill in your app's prefix and the next free numbers. <kbd>Tab</kbd> moves to the next placeholder.</p>
+<table class="wrap-cells snippets">
+<thead><tr><th scope="col">Snippet</th><th scope="col">In</th><th scope="col">Writes</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>ge-table</code></th><td><code>custom/tables/</code></td><td>A table of your own</td></tr>
+<tr><th scope="row"><code>ge-tableext</code></th><td><code>tables/</code></td><td>Fields on a base table</td></tr>
+<tr><th scope="row"><code>ge-tableext-text</code></th><td><code>tables/</code></td><td>A text or code field on a base table</td></tr>
+<tr><th scope="row"><code>ge-list</code>, <code>ge-card</code></th><td><code>custom/pages/</code></td><td>A list or card page</td></tr>
+<tr><th scope="row"><code>ge-pageext</code></th><td><code>pages/</code></td><td>Fields, a section and a button on a base page</td></tr>
+<tr><th scope="row"><code>ge-pagefield</code></th><td><code>pages/</code></td><td>One field on a base card page</td></tr>
+<tr><th scope="row"><code>ge-reportlayout</code></th><td><code>custom/reports/</code></td><td>The layout of a printed report</td></tr>
+<tr><th scope="row"><code>ge-menu</code></th><td><code>menus/</code></td><td>A main menu entry</td></tr>
+<tr><th scope="row"><code>ge-texts</code></th><td><code>translations/</code></td><td>Texts in one language</td></tr>
+<tr><th scope="row"><code>ge-tablelogic-&lt;Table&gt;</code></th><td>Go files</td><td>The triggers of one table, such as <code>ge-tablelogic-SalesHeader</code>, registered in <code>Register</code></td></tr>
+<tr><th scope="row"><code>ge-import</code></th><td>Go files</td><td>An import of a base package, such as <code>gtables</code> for the records</td></tr>
+<tr><th scope="row"><code>ge-register</code></th><td>Go files</td><td>The <code>Register</code> function</td></tr>
+<tr><th scope="row"><code>ge-tablelogic</code></th><td>Go files</td><td>A table's triggers</td></tr>
+<tr><th scope="row"><code>ge-function</code></th><td>Go files</td><td>A function for a page's button</td></tr>
+<tr><th scope="row"><code>ge-subscribe</code></th><td>Go files</td><td>Logic that runs after a sales posting</td></tr>
+<tr><th scope="row"><code>ge-report</code></th><td>Go files</td><td>The code of a printed report</td></tr>
+<tr><th scope="row"><code>ge-routine</code></th><td>Go files</td><td>A routine for the menu, a button or the Job Queue</td></tr>
+<tr><th scope="row"><code>ge-pagetriggers</code></th><td>Go files</td><td>A page's triggers</td></tr>
+</tbody>
+</table>
+<p><code>ge-routine</code> needs GoEasyERP 0.1.232 or newer; <code>ge-report</code>, <code>ge-reportlayout</code> and <code>ge-pagetriggers</code> need 0.1.233. They are only offered when the base you downloaded has them.</p>
+<p>Type <code>ge-t</code> to see a <code>ge-tablelogic-&lt;Table&gt;</code> snippet for each table. It writes the type, an <code>OnValidate_</code> trigger with a choice of fields (the app's own first), <code>OnInsert</code> and <code>OnModify</code>, and adds the registration in <code>Register</code> and the import. It is offered for every table your app may add logic to and has none for yet, once you have compiled the app (<strong>Compile</strong> or <kbd>F5</kbd> once).</p>
+<p>Use <code>ge-import</code> only for a package the code uses: Go refuses an unused import.</p>
 
 <h2 id="translations">5. Update the translations</h2>
 <p>Run <strong>GoEasyERP: Update Translations</strong> before you publish. A page shows its captions from the files in <code>translations/</code>, not from <code>caption:</code> in the definition. Without this step the new field shows a key instead of its label.</p>
 <p>The command adds the texts that are missing and never changes a text that is there. Texts in languages other than English start in English, marked <code># translate</code>. Run it again whenever you add a table, field, page or menu entry.</p>
+<p>With GoEasyERP 0.1.229 or newer, the command also adds the texts of reports, routines and messages, using the base's own check. <strong>Compile</strong> and <kbd>F5</kbd> warn under <strong>View &gt; Problems</strong> about texts that are missing. Missing texts never stop a publish.</p>
 
 <h2 id="publish">6. Publish</h2>
 <p>Press <kbd>F5</kbd> (<kbd>Ctrl</kbd>+<kbd>F5</kbd>: without opening the browser). The extension compiles the app, publishes it, shows the build log and opens the browser.</p>
+<p><strong>Compile</strong> and <kbd>F5</kbd> run the same audit as the server's build. From GoEasyERP 0.1.238 it also checks which names of the base the Go code uses. A refusal shows as <code>REFUSED</code> with a rule such as <code>[api]</code> in <strong>View &gt; Problems</strong>. The base's <a href="https://github.com/hansjlachmann/goeasyerp/blob/main/EXTENSIONS.md" target="_blank" rel="noopener noreferrer">EXTENSIONS.md</a> lists what an app may use.</p>
 <figure class="doc-fig"><a href="/assets/docs/vscode-extension/publish-output.png" target="_blank"><img src="/assets/docs/vscode-extension/publish-output.png" width="1519" height="205" alt="VS Code output panel with the build log while the app is being published" loading="lazy"></a></figure>
 <p>The field is on the Customer Card. The first publish takes a few minutes. After that, publishing typically takes about a minute with GoEasyERP 0.1.221 or newer, depending on the computer and on what changed. <kbd>F5</kbd> publishes to development servers only. The extension asks before it sends a password over plain <code>http</code> to another computer.</p>
 <figure class="doc-fig"><a href="/assets/docs/vscode-extension/customer-card.png" target="_blank"><img src="/assets/docs/vscode-extension/customer-card.png" width="1000" height="635" alt="Customer Card of a customer named John Doe, with the new Description field filled in, in the General section" loading="lazy"></a></figure>
@@ -160,8 +192,29 @@ layout:
 <li><kbd>F5</kbd>, then open <strong>Sales</strong> in the main menu.</li>
 </ol>
 
+<h2 id="report">8. A printed report</h2>
+<p>A printed report is two files with the same number: Go code that reads the records, and a layout that says what is printed where. It needs GoEasyERP 0.1.233 or newer, also as <code>min_version</code> in <code>application.yaml</code>.</p>
+<ol>
+<li>In a Go file, for example <code>customerlist.go</code> with your app's <code>package</code> line: the snippet <code>ge-report</code>. It writes the number, such as <code>50000</code>, and the function <code>registerCustomerList</code>.</li>
+<li>Call that function in <code>Register</code>.</li>
+<li><code>custom/reports/50000-customer-list.yaml</code>: the snippet <code>ge-reportlayout</code>. The file's name must start with the report's number, and the snippet takes the number from it.</li>
+<li>In <code>menus/admin.extend.yaml</code>, an entry that prints it:</li>
+</ol>
+<p class="file-name"><code>menus/admin.extend.yaml</code></p>
+<div class="code"><pre><code>extends: admin.yaml
+items:
+  - in: [Sales, Reports]
+    name: Customer List
+    run_object: "report:50000"</code></pre></div>
+<ol start="5">
+<li>Run <strong>GoEasyERP: Update Translations</strong>. The layout's <code>text: TITLE</code> is the key <code>TITLE</code> in <code>translations/&lt;language&gt;/reports.yaml</code>.</li>
+<li><kbd>F5</kbd>, then open the menu entry.</li>
+</ol>
+<p>A routine (<code>ge-routine</code>) is run the same way, with <code>run_object: "codeunit:&lt;number&gt;"</code>. Its caption is in <code>codeunits.yaml</code>.</p>
+
 <h2 id="debugging">Debugging</h2>
 <p>Debugging needs a server on this computer and a GoEasyERP version newer than 0.1.225.</p>
+<p>It also needs Docker Engine 28 or newer. With an older engine, other computers on the network can reach the debugger, and the extension warns once per session. Update Docker, or put <code>GOEASYERP_DEBUG=false</code> in the container's <code>.env</code> file to turn debugging off for it.</p>
 <p>A new app has two configurations, <strong>Local container</strong> and <strong>Local container (DEBUG)</strong>. Choose one under <strong>Run and Debug</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>); <kbd>F5</kbd> uses the selected one.</p>
 <p>In an existing app, add <code>"debug": true</code> to a configuration in <code>.vscode/launch.json</code>:</p>
 <div class="code"><pre><code>{
@@ -200,7 +253,7 @@ layout:
 <table class="wrap-cells">
 <thead><tr><th scope="col">Command or key</th><th scope="col">Does</th></tr></thead>
 <tbody>
-<tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></th><td>Compiles and checks the app; publishes nothing</td></tr>
+<tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></th><td>Compiles and checks the app, with the same audit as the server's build; publishes nothing</td></tr>
 <tr><th scope="row">GoEasyERP: Update Translations</th><td>Creates the translation files and adds the texts they miss</td></tr>
 <tr><th scope="row">GoEasyERP: Download Base</th><td>Fetches the base application's source for the server's version, for lists, checks and go-to-definition</td></tr>
 <tr><th scope="row">GoEasyERP: Upgrade Local Container</th><td>Moves the container to a newer version, keeping its database</td></tr>
@@ -219,11 +272,14 @@ layout:
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li>The GoEasyERP commands are missing: VS Code may show <strong>Restricted Mode</strong>. The extension does not run in a folder that is not trusted. Choose <strong>Manage</strong> in the banner and trust the folder.</li>
-<li>A snippet is not offered: the file is in another folder than the snippet belongs to (<code>ge-table</code> needs <code>custom/tables/</code>, <code>ge-tableext-text</code> needs <code>tables/</code>), or a file in <code>tables/</code>, <code>pages/</code> or <code>menus/</code> does not end in <code>.extend.yaml</code>.</li>
+<li>A snippet is not offered: the file is in another folder than the snippet belongs to (<code>ge-table</code> needs <code>custom/tables/</code>, <code>ge-tableext-text</code> needs <code>tables/</code>), or a file in <code>tables/</code>, <code>pages/</code> or <code>menus/</code> does not end in <code>.extend.yaml</code>. The snippets for reports, routines and page triggers need a newer base: run <strong>Upgrade Local Container</strong> and <strong>Download Base</strong>.</li>
 <li>A list is empty or not offered: run <strong>GoEasyERP: Download Base</strong>, and check that the cursor is after the key, on the same line.</li>
 <li>No underlines and no keys offered: the base must be 0.1.195 or newer. Run <strong>Download Base</strong>, then reopen the file.</li>
 <li>A field shows a key instead of its label: run <strong>GoEasyERP: Update Translations</strong> and publish again.</li>
 <li>&ldquo;The app requires base &hellip;, but &hellip; runs &hellip;&rdquo;: the server in <code>launch.json</code> is older than the app needs. Change <code>server</code>, or run <strong>Upgrade Local Container</strong>.</li>
+<li><code>REFUSED [api]</code> in <strong>View &gt; Problems</strong>: the code uses a name of the base that apps may not use. See the audit under <a href="#publish">6. Publish</a>.</li>
+<li>A file is refused because of its name: the file of a new table, page or report layout starts with its number, such as <code>50000-loyalty-tier.yaml</code>.</li>
+<li>A report prints keys instead of texts: run <strong>Update Translations</strong> and publish again.</li>
 <li>The server stopped answering after VS Code was closed at a breakpoint: run <strong>GoEasyERP: Restart Server</strong>.</li>
 <li>Docker cannot be reached: start Docker, and check that your user may use it.</li>
 <li>Anything else: <strong>GoEasyERP: Show Output</strong>, and report it on <a href="https://github.com/hansjlachmann/goeasyerp-vscode/issues" rel="noopener">GitHub</a>.</li>
