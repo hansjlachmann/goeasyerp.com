@@ -78,7 +78,15 @@ curl -fsSL https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/script
 
         <p>On both systems, wait 2&ndash;3 minutes, then open <code>http://localhost:8000</code> and create the first user.</p>
         <p>The script works in the folder <code>~/goeasyerp</code>. To use another folder, put <code>GOEASYERP_DIR=/srv/goeasyerp</code> before <code>sh</code>, or give the folder as an argument. It checks that Docker runs Linux containers, keeps the settings in a file called <code>.env</code> (a new installation gets a random <code>JWT_SECRET</code>), downloads the latest <code>docker-compose.yml</code> and starts GoEasyERP.</p>
-        <p>To read the script before it runs, download it and run the file:</p>
+        <h3 id="safe">Is it safe to run?</h3>
+        <p>The one line runs a script from the internet with your rights, so it&rsquo;s fair to check it first. The script is public (<a href="https://github.com/hansjlachmann/goeasyerp/blob/main/scripts/goeasyerp.sh" rel="noopener"><code>goeasyerp.sh</code></a>):</p>
+        <ul>
+          <li>It needs no <code>sudo</code> and installs no software. If Docker is missing, it stops and tells you. (Installing Docker Engine on Linux, above, is Docker&rsquo;s own script and does need <code>sudo</code>.)</li>
+          <li>It writes only in its own folder, <code>~/goeasyerp</code>: the settings file <code>.env</code> with new random secrets, the compose file and a <code>backups</code> folder.</li>
+          <li>It downloads only from GitHub: the compose file from the GoEasyERP repository, and the container images that the project&rsquo;s public CI builds from the source code.</li>
+          <li>GoEasyERP then answers on <code>localhost:8000</code> only, so other computers can&rsquo;t reach it.</li>
+        </ul>
+        <p>To read the script before it runs, download it, open it, then run the file:</p>
 <div class="code"><pre><code>curl -fsSLO https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/scripts/goeasyerp.sh
 less goeasyerp.sh
 sh goeasyerp.sh</code></pre></div>
@@ -91,11 +99,13 @@ GOEASYERP_ORIGIN=http://&lt;computer name&gt;:8000</code></pre></div>
         <p><strong>Upgrade:</strong> run the same line again. It backs the database up into the <code>backups</code> folder when GoEasyERP is running, keeps your <code>.env</code> settings and saves the new <code>docker-compose.yml</code> (the old one stays as <code>docker-compose.yml.bak</code>).</p>
 
         <h3 id="manual">Without the script</h3>
-        <p>Save <a href="https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/docker-compose.local.yml" rel="noopener"><code>docker-compose.local.yml</code></a> as <code>docker-compose.yml</code> in a folder of its own, and create a file <code>.env</code> next to it with the line <code>JWT_SECRET=&lt;any long random text&gt;</code>. Then, in that folder:</p>
+        <p>Save <a href="https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/docker-compose.local.yml" rel="noopener"><code>docker-compose.local.yml</code></a> as <code>docker-compose.yml</code> in a folder of its own, and create a file <code>.env</code> next to it with two lines: <code>JWT_SECRET=&lt;any long random text&gt;</code> and <code>POSTGRES_PASSWORD=&lt;another long random text&gt;</code>. Keep <code>JWT_SECRET</code> unchanged afterwards: it also encrypts the passwords stored in the database. Then, in that folder:</p>
 <div class="code"><pre><code>mkdir ~/goeasyerp &amp;&amp; cd ~/goeasyerp
 curl -o docker-compose.yml https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/docker-compose.local.yml
 echo "JWT_SECRET=$(openssl rand -hex 32)" &gt; .env
+echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)" &gt;&gt; .env
 docker compose up -d</code></pre></div>
+        <p>The <code>&gt;&gt;</code> in the second <code>echo</code> matters: it adds the line to <code>.env</code>, where a single <code>&gt;</code> would overwrite the file.</p>
         <p>To upgrade this way, save the new file over <code>docker-compose.yml</code>, then run <code>docker compose pull</code> and <code>docker compose up -d</code>.</p>
 
         <h3 id="demo-data">Demo data</h3>

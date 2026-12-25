@@ -68,7 +68,15 @@
           <li>After 2&ndash;3 minutes open <code>http://localhost:8000</code> and create the first user.</li>
         </ol>
         <p>The script works in the folder <code>C:\GoEasyERP</code>. To use another folder, run <code>$env:GOEASYERP_DIR = 'D:\GoEasyERP'</code> before the line. It checks that Docker runs Linux containers, keeps the settings in a file called <code>.env</code> (a new installation gets a random <code>JWT_SECRET</code>), downloads the latest <code>docker-compose.yml</code> and starts GoEasyERP. If it stops with an error, the message says what to fix; then run the line again.</p>
-        <p>To read the script before it runs, download it and run the file:</p>
+        <h3 id="safe">Is it safe to run?</h3>
+        <p>The one line runs a script from the internet with your rights, so it&rsquo;s fair to check it first. The script is public (<a href="https://github.com/hansjlachmann/goeasyerp/blob/main/scripts/goeasyerp.ps1" rel="noopener"><code>goeasyerp.ps1</code></a>):</p>
+        <ul>
+          <li>It needs no administrator rights and installs no software. If Docker is missing, it stops and tells you.</li>
+          <li>It writes only in its own folder, <code>C:\GoEasyERP</code>: the settings file <code>.env</code> with new random secrets, the compose file and a <code>backups</code> folder.</li>
+          <li>It downloads only from GitHub: the compose file from the GoEasyERP repository, and the container images that the project&rsquo;s public CI builds from the source code.</li>
+          <li>GoEasyERP then answers on <code>localhost:8000</code> only, so other computers can&rsquo;t reach it.</li>
+        </ul>
+        <p>To read the script before it runs, download it, open it, then run the file (<code>-ExecutionPolicy Bypass</code> applies only to that one PowerShell process: Windows blocks downloaded scripts by default):</p>
 <div class="code"><pre><code>Invoke-WebRequest https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/scripts/goeasyerp.ps1 -OutFile goeasyerp.ps1
 notepad goeasyerp.ps1
 powershell -ExecutionPolicy Bypass -File goeasyerp.ps1</code></pre></div>
@@ -82,10 +90,10 @@ GOEASYERP_ORIGIN=http://&lt;computer name&gt;:8000</code></pre></div>
         <p>Docker Desktop is free for personal use, education and small businesses (fewer than 250 employees and less than USD&nbsp;10 million annual revenue). Larger companies need a paid Docker subscription, or can use Docker Engine in WSL2, which is free.</p>
 
         <h3 id="manual">Without the script</h3>
-        <p>Save <a href="https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/docker-compose.local.yml" rel="noopener"><code>docker-compose.local.yml</code></a> as <code>docker-compose.yml</code> in a folder of its own, and create a file <code>.env</code> next to it with the line <code>JWT_SECRET=&lt;any long random text&gt;</code>. Then, in that folder:</p>
+        <p>Save <a href="https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/docker-compose.local.yml" rel="noopener"><code>docker-compose.local.yml</code></a> as <code>docker-compose.yml</code> in a folder of its own, and create a file <code>.env</code> next to it with two lines: <code>JWT_SECRET=&lt;any long random text&gt;</code> and <code>POSTGRES_PASSWORD=&lt;another long random text&gt;</code>. Keep <code>JWT_SECRET</code> unchanged afterwards: it also encrypts the passwords stored in the database. Then, in that folder:</p>
 <div class="code"><pre><code>mkdir C:\GoEasyERP; cd C:\GoEasyERP
 Invoke-WebRequest https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/docker-compose.local.yml -OutFile docker-compose.yml
-notepad .env                    # add the line JWT_SECRET=... and save
+notepad .env                    # add the lines JWT_SECRET=... and POSTGRES_PASSWORD=... and save
 docker compose up -d</code></pre></div>
 
         <h2 id="upgrade">Upgrade</h2>
