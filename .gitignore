@@ -1,2 +1,4 @@
 goeasyerp-brand/
 /screenshots/
+# Built by the Docker build
+site/releases/

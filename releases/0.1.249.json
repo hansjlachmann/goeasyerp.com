@@ -1,0 +1,11 @@
+{
+  "version": "0.1.249",
+  "date": "2026-12-23",
+  "new": [],
+  "changed": [],
+  "fixed": [
+    "AI keys and mailbox passwords are used only with the host they were entered for.",
+    "Incoming e-mails no longer stop or overload an AI agent.",
+    "The security event log keeps working under a large number of events and records more refused requests."
+  ]
+}

@@ -7,6 +7,7 @@
 - [FAQ](https://goeasyerp.org/faq/): cost, hosting, requirements, languages, data
 - [Live demo](https://goeasyerp.org/demo/): try it with sample data
 - [Roadmap](https://goeasyerp.org/roadmap/): what is built and what is planned
+- [Release notes](https://goeasyerp.org/releases/): what is new, changed and fixed in each version
 
 ## Docs
 - [Installation: Kubernetes](https://goeasyerp.org/docs/installation-kubernetes/): manifests, an Ingress and nightly backups

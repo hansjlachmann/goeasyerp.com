@@ -1,0 +1,11 @@
+{
+  "version": "0.1.254",
+  "date": "2026-12-26",
+  "new": [
+    "German texts for reports, tables, fields and options.",
+    "Swedish texts for menus, actions, pages, tables, fields, options, routines, messages and error messages.",
+    "Amounts in words in Swedish on checks."
+  ],
+  "changed": [],
+  "fixed": []
+}

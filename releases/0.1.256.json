@@ -1,0 +1,11 @@
+{
+  "version": "0.1.256",
+  "date": "2026-12-27",
+  "new": [
+    "Language records for the languages of the application."
+  ],
+  "changed": [
+    "German and Swedish texts are optional for extension apps."
+  ],
+  "fixed": []
+}

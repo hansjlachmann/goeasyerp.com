@@ -1,0 +1,11 @@
+{
+  "version": "0.1.253",
+  "date": "2026-12-26",
+  "new": [
+    "German and Swedish can be chosen as languages. Texts that are not translated yet are shown in English.",
+    "German texts for menus, actions, pages, routines, messages and error messages.",
+    "Amounts in words in German on checks."
+  ],
+  "changed": [],
+  "fixed": []
+}
