@@ -1,0 +1,9 @@
+{
+  "version": "0.1.247",
+  "date": "2026-12-21",
+  "new": [],
+  "changed": [],
+  "fixed": [
+    "Users, sessions and jobs follow changes to users and permissions."
+  ]
+}

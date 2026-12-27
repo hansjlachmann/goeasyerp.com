@@ -43,7 +43,7 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
     <title>GoEasyERP Blog</title>
     <link>{BASE}/blog/</link>
     <atom:link href="{BASE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>News, release notes and articles from the GoEasyERP project.</description>
+    <description>News and articles from the GoEasyERP project.</description>
     <language>en</language>
     <lastBuildDate>{now}</lastBuildDate>
 {chr(10).join(items)}

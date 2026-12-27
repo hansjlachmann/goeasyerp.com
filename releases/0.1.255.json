@@ -1,0 +1,12 @@
+{
+  "version": "0.1.255",
+  "date": "2026-12-26",
+  "new": [
+    "Swedish texts for reports."
+  ],
+  "changed": [],
+  "fixed": [
+    "German and Swedish menu entries have the same names as the pages they open.",
+    "No two fields share the same German or Swedish caption."
+  ]
+}

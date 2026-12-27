@@ -1,0 +1,10 @@
+{
+  "version": "0.1.252",
+  "date": "2026-12-26",
+  "new": [],
+  "changed": [],
+  "fixed": [
+    "Checks print the amount in words with Danish and Norwegian number words.",
+    "The job queue is called Jobkø in Danish and Jobbkø in the Norwegian main menu."
+  ]
+}

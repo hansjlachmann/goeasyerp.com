@@ -1,0 +1,10 @@
+{
+  "version": "0.1.246",
+  "date": "2026-12-21",
+  "new": [],
+  "changed": [],
+  "fixed": [
+    "Limits on copying, exporting, saved preferences, images and database locks.",
+    "Limits on period steps, filters, numbers and report options."
+  ]
+}

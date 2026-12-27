@@ -1,0 +1,17 @@
+{
+  "version": "0.1.248",
+  "date": "2026-12-21",
+  "new": [],
+  "changed": [
+    "Only an administrator can change a user's Kind, API Only and Active fields, or set a password for another user.",
+    "SMTP Setup, AI providers, skills and agents, Change Log Setup and app administration require SUPER in all companies.",
+    "Change Log Entries, Bulk Deletes and Security Events show only the current company's entries, except to SUPER users and users given Read on these tables for all companies.",
+    "An API token or AI agent works only in its own company.",
+    "An API token stops working when its user becomes SUPER in any company.",
+    "A printout from a scheduled report opens for users who may run that report. Printouts saved before this version open for SUPER users only.",
+    "Extension apps may use only the published part of the base application and cannot write ledger entries directly."
+  ],
+  "fixed": [
+    "Read permissions are checked on more routes."
+  ]
+}
