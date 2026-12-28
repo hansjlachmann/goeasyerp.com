@@ -23,6 +23,7 @@
 - [Agent skills](https://github.com/hansjlachmann/goeasyerp-skills)
 
 ## Optional
+- [German and Swedish: GoEasyERP now speaks five languages](https://goeasyerp.org/blog/german-and-swedish/): 28 December 2026
 - [Agent skills: let your coding agent write GoEasyERP apps](https://goeasyerp.org/blog/agent-skills/): 16 December 2026
 - [AI agents: from e-mail to draft order and invoice](https://goeasyerp.org/blog/ai-agents/): 7 December 2026
 - [New: the GoEasyERP extension for VS Code](https://goeasyerp.org/blog/vscode-extension/): 28 November 2026

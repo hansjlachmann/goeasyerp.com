@@ -6,7 +6,14 @@
     <atom:link href="https://goeasyerp.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>News and articles from the GoEasyERP project.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 14:57:18 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 10:12:53 +0000</lastBuildDate>
+    <item>
+      <title>German and Swedish: GoEasyERP now speaks five languages</title>
+      <link>https://goeasyerp.org/blog/german-and-swedish/</link>
+      <guid isPermaLink="true">https://goeasyerp.org/blog/german-and-swedish/</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>German and Swedish are now in GoEasyERP as beta languages: every text is translated, and native speakers with accounting knowledge are asked to review them.</description>
+    </item>
     <item>
       <title>Agent skills: let your coding agent write GoEasyERP apps</title>
       <link>https://goeasyerp.org/blog/agent-skills/</link>
