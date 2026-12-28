@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Try the demo – GoEasyERP</title>
-  <meta name="description" content="Try GoEasyERP in a demo environment with sample data. Sign-in details and what to know before you enter.">
+  <meta name="description" content="Try GoEasyERP in a demo environment with sample data. Create your own demo user and see what to know before you enter.">
   <meta name="theme-color" content="#1F2933">
   <link rel="icon" href="/assets/goeasyerp-icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/goeasyerp-icon-180.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GoEasyERP">
   <meta property="og:title" content="Try the demo – GoEasyERP">
-  <meta property="og:description" content="Try GoEasyERP in a demo environment with sample data. Sign-in details and what to know before you enter.">
+  <meta property="og:description" content="Try GoEasyERP in a demo environment with sample data. Create your own demo user and see what to know before you enter.">
   <link rel="canonical" href="https://goeasyerp.org/demo/">
   <meta property="og:url" content="https://goeasyerp.org/demo/">
   <meta property="og:image" content="https://goeasyerp.org/assets/goeasyerp-share.png">
@@ -23,6 +23,7 @@
   <link rel="alternate" type="application/rss+xml" title="GoEasyERP Blog" href="/blog/feed.xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
+  <script src="/demo.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -59,15 +60,26 @@
         <h1>Try the demo</h1>
         <p>The demo is a GoEasyERP installation filled with sample data. Look around and try the functions before you install anything yourself.</p>
 
-        <h2 id="signin">Sign in with</h2>
-        <dl class="creds">
-          <div><dt>Username</dt><dd><code>DEMO</code></dd></div>
-          <div><dt>Password</dt><dd><code>demo321</code></dd></div>
-        </dl>
+        <h2 id="signin">Your own demo user</h2>
+        <p>Create a demo user of your own. You get a user name and a password to sign in with. The user is valid for 24 hours and is deleted afterwards.</p>
+        <p class="actions">
+          <button type="button" class="btn btn-primary" id="create-demo-user" hidden>Create demo user</button>
+        </p>
+        <p id="demo-user-nojs" class="note">Creating a demo user needs JavaScript. Please turn it on, or use a browser that has it.</p>
+        <p id="demo-user-error" class="note" role="alert" hidden></p>
+        <div id="demo-user-result" hidden aria-live="polite">
+          <dl class="creds">
+            <div><dt>Username</dt><dd><code id="demo-user-id"></code> <button type="button" class="copy-btn" data-copy="demo-user-id">Copy</button></dd></div>
+            <div><dt>Password</dt><dd><code id="demo-user-password"></code> <button type="button" class="copy-btn" data-copy="demo-user-password">Copy</button></dd></div>
+            <div><dt>Valid until</dt><dd id="demo-user-expires"></dd></div>
+          </dl>
+          <p class="note">Write the password down now: it is shown only once.</p>
+        </div>
 
         <h2 id="data">Good to know</h2>
         <ul>
           <li>The demo data is deleted and rebuilt on a regular basis. Anything you enter will be lost.</li>
+          <li>Your demo user stops working after 24 hours and is then deleted.</li>
           <li>Please do not enter real business data or personal information.</li>
         </ul>
 
