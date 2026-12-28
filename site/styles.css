@@ -212,6 +212,11 @@ main>section h2{font-size:1.625rem;margin-bottom:1.5rem}
 .creds dd{margin:0}
 .creds code{font-size:1.0625rem}
 .demo-page .actions{margin-top:2rem}
+[hidden]{display:none !important}
+.copy-btn{margin-left:.5rem;padding:.15rem .6rem;font:inherit;font-size:.875rem;border:1px solid rgba(138,150,163,.6);border-radius:.375rem;background:transparent;color:inherit;cursor:pointer}
+.copy-btn:hover{border-color:var(--amber)}
+.btn[disabled]{opacity:.6;cursor:progress}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
 .roadmap a{color:var(--ink);text-underline-offset:.2em}
 
 .blog-fig{margin:1.5rem 0}
