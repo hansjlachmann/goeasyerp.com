@@ -120,7 +120,7 @@
         </div>
         <div class="hero-text">
           <p class="lead">Double-entry bookkeeping, with AI agents running natively on its platform.</p>
-          <p class="tagline">No licence fees <span aria-hidden="true">&middot;</span> No vendor lock-in <span aria-hidden="true">&middot;</span> Open-Source <span aria-hidden="true">&middot;</span> You&rsquo;re in control</p>
+          <p class="tagline">No licence fees <span aria-hidden="true">&middot;</span> No vendor lock-in <span aria-hidden="true">&middot;</span> Open-Source <span aria-hidden="true">&middot;</span> You&rsquo;re in control <span aria-hidden="true">&middot;</span> Container based with Docker or Kubernetes</p>
           <ul class="hero-links">
             <li><a href="https://github.com/hansjlachmann/goeasyerp" target="_blank" rel="noopener noreferrer"><span class="hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Star GoEasyERP on GitHub</a></li>
             <li><a href="/contribute/"><span class="hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Looking for contributors</a></li>
@@ -133,6 +133,20 @@
             <img src="/assets/screenshots/customer-list.png" width="1530" height="752" alt="The GoEasyERP customer list: a table of customers with number, name, city, phone, balance and sales columns, and a toolbar with New, Edit and Delete and their keyboard shortcuts.">
           </a>
         </figure>
+      </div>
+    </section>
+
+    <section id="containers" aria-labelledby="containers-title">
+      <div class="wrap">
+        <h2 id="containers-title">Container-based: Docker or Kubernetes</h2>
+        <p class="body">GoEasyERP is delivered as container images for amd64 and arm64. The database, the backend and the frontend each run in a container of their own, and you decide where they run.</p>
+        <ul class="dash-list two-col">
+          <li><strong>Docker on one computer or server.</strong> One line installs and starts it on Windows, Linux or macOS, with Docker Compose.</li>
+          <li><strong>Kubernetes when you need to scale.</strong> A Deployment and a Service for each part, and an Ingress for your own address.</li>
+          <li><strong>Any cloud that hosts containers.</strong> Azure, AWS, Google Cloud, or your own hardware.</li>
+          <li><strong>Images you can trace.</strong> The project&rsquo;s public CI builds them from the source code.</li>
+        </ul>
+        <p class="body">Installation guides: <a href="/docs/installation-windows/">Windows</a>, <a href="/docs/installation-linux-macos/">Linux and macOS</a> and <a href="/docs/installation-kubernetes/">Kubernetes</a>.</p>
       </div>
     </section>
 
@@ -162,6 +176,8 @@
           <li><strong>Posting with balance checks.</strong> Entries only post when debits and credits balance.</li>
           <li><strong>Open source (MIT).</strong> Read the code, change it, self-host it or run it on a cloud provider.</li>
           <li><strong>PostgreSQL or SQLite.</strong> Start small on SQLite, scale up on PostgreSQL.</li>
+          <li><strong>Any operating system with Docker.</strong> Run it on Linux, Windows or macOS.</li>
+          <li><strong>Kubernetes friendly.</strong> The same images run on a cluster when you need to scale.</li>
         </ul>
       </div>
     </section>

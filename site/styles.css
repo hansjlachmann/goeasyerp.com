@@ -260,7 +260,7 @@ html[data-theme] .theme-toggle{display:inline-flex}
 @media (max-width:50rem){.bar{row-gap:.25rem}.bar .header-nav{margin-left:-.4rem;gap:0}.bar .header-link{padding-left:.4rem;padding-right:.4rem}}
 
 /* space between the intro, the list and the note */
-#ai-agents .dash-list{margin-block:1.75rem}
+#ai-agents .dash-list,#containers .dash-list{margin-block:1.75rem}
 
 /* GitHub repository menu in the top bar; add a repository as a new list item in each page's header */
 .nav-menu{position:relative}
