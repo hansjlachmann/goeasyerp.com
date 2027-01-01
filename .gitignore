@@ -2,3 +2,5 @@ goeasyerp-brand/
 /screenshots/
 # Built by the Docker build
 site/releases/
+.app-list/
+site/apps/

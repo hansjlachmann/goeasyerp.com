@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Test Extension App",
+    "publisher": "hansjlachmann",
+    "prefix": "tea",
+    "description": "An example of a released extension app. Adds customer categories to the customer card and list.",
+    "category": "tools",
+    "license": "none",
+    "status": "active",
+    "repository": "https://github.com/hansjlachmann/goeasyerp-test-extension-app",
+    "folder": "extensions",
+    "version": "1.0.2",
+    "tag": "v1.0.2",
+    "base_min": "0.1.242",
+    "released": "2026-12-19"
+  }
+]

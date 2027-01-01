@@ -1,0 +1,39 @@
+# Brings new apps and versions from the app list (goeasyerp-apps) to the Apps page.
+name: update apps
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit apps/released.json
+  actions: write    # start the build: a push by this job does not start it
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hansjlachmann/goeasyerp-apps
+          path: .app-list
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet PyYAML==6.0.3
+          /tmp/venv/bin/python scripts/fetch-apps.py .app-list
+          python3 scripts/make-apps.py /tmp/apps/index.html
+      - name: Commit and build when the list changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- apps/released.json; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update the app list" -- apps/released.json
+          git push
+          gh workflow run build.yml --ref main

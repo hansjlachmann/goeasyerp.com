@@ -1,0 +1,16 @@
+[
+  {
+    "name": "EHF Invoice",
+    "prefix": "ehf",
+    "for": "Norway",
+    "description": "Turns posted sales invoices and credit memos into EHF files, the Norwegian format for electronic invoices, and keeps track of their delivery.",
+    "link": "https://github.com/hansjlachmann/goeasyerp-apps/issues/2"
+  },
+  {
+    "name": "SAF-T Financial",
+    "prefix": "saft",
+    "for": "Norway first, then Denmark",
+    "description": "Exports the books as a SAF-T file, the standard format the tax authorities can ask for.",
+    "link": "https://github.com/hansjlachmann/goeasyerp-apps/issues/1"
+  }
+]
