@@ -249,7 +249,9 @@ spec:
 <div class="code"><pre><code>kubectl apply -f goeasyerp/
 kubectl -n goeasyerp get pods
 kubectl -n goeasyerp logs deploy/goeasyerp-backend</code></pre></div>
-        <p>When all three pods are <code>Running</code>, open <code>https://erp.example.com</code> and create the first user. Database migrations run automatically when the backend starts. They take a lock, so backend pods starting at the same time are safe.</p>
+        <p>When all three pods are <code>Running</code>, open <code>https://erp.example.com</code> and create the first user. The login page asks for a setup token, which the backend writes to its log while there is no user yet:</p>
+<div class="code"><pre><code>kubectl -n goeasyerp logs deploy/goeasyerp-backend | grep "setup token"</code></pre></div>
+        <p>Database migrations run automatically when the backend starts. They take a lock, so backend pods starting at the same time are safe.</p>
         <p class="note"><strong>Do not delete the <code>goeasyerp-postgres</code> volume claim.</strong> It holds the database.</p>
         <p>To use a database outside the cluster instead, leave out the PostgreSQL Deployment, Service and volume claim, and point the backend&rsquo;s <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code> and <code>DB_NAME</code> at it.</p>
 
@@ -303,7 +305,7 @@ spec:
                 - |
                   set -eu
                   file="/backup/goeasyerp-auto-$(date +%Y%m%d-%H%M).dump"
-                  pg_dump -h goeasyerp-postgres -U openerp -d openerp -Fc -f "$file.partial"
+                  pg_dump -h goeasyerp-postgres -U goeasyerp -d openerp -Fc -f "$file.partial"
                   test -s "$file.partial"
                   mv "$file.partial" "$file"
                   find /backup -maxdepth 1 -name 'goeasyerp-auto-*.dump' -mtime +14 -delete
@@ -315,6 +317,7 @@ spec:
                 claimName: goeasyerp-backup</code></pre></div>
         <p>Take a backup right now with:</p>
 <div class="code"><pre><code>kubectl -n goeasyerp create job --from=cronjob/goeasyerp-backup goeasyerp-backup-manual</code></pre></div>
+        <p>The backup signs in as <code>goeasyerp</code>, the database user the backend makes at its first start. At the same time the backend removes the password of <code>openerp</code>. <strong>If you set up this CronJob before January 2027, it uses <code>-U openerp</code> and its backups fail:</strong> change it to <code>-U goeasyerp</code>, apply it again and take a backup now to check it.</p>
         <p>These dumps live in the same cluster as the database. They protect against mistakes such as deleted data or a bad migration, but not against losing the cluster&rsquo;s storage, so copy them off the cluster as well.</p>
 
         <h3 id="restore">Restore</h3>
@@ -322,7 +325,7 @@ spec:
 <div class="code"><pre><code>kubectl -n goeasyerp run backup-shell --image=postgres:16 --restart=Never --overrides='{"spec":{"containers":[{"name":"backup-shell","image":"postgres:16","command":["sleep","3600"],"volumeMounts":[{"name":"b","mountPath":"/backup"}]}],"volumes":[{"name":"b","persistentVolumeClaim":{"claimName":"goeasyerp-backup"}}]}}'
 kubectl -n goeasyerp exec backup-shell -- ls -lh /backup
 kubectl -n goeasyerp scale deploy/goeasyerp-backend --replicas=0
-kubectl -n goeasyerp exec -it backup-shell -- pg_restore -h goeasyerp-postgres -U openerp -d openerp --clean --if-exists --no-owner /backup/&lt;file&gt;.dump
+kubectl -n goeasyerp exec -it backup-shell -- pg_restore -h goeasyerp-postgres -U goeasyerp -d openerp --clean --if-exists --no-owner /backup/&lt;file&gt;.dump
 kubectl -n goeasyerp scale deploy/goeasyerp-backend --replicas=1
 kubectl -n goeasyerp delete pod backup-shell</code></pre></div>
         <p><code>pg_restore</code> asks for the database password: it is the <code>db-password</code> value of the <code>goeasyerp-secret</code> Secret. Other tasks, such as changing the database password or the JWT secret, are described in the <a href="https://github.com/hansjlachmann/goeasyerp/blob/main/docs/operations.md" rel="noopener">operations guide</a> on GitHub for the Docker installation; the same ideas apply, using the Secret.</p>

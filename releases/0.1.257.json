@@ -1,0 +1,9 @@
+{
+  "version": "0.1.257",
+  "date": "2026-12-27",
+  "new": [],
+  "changed": [
+    "API: a program that answers a routine's questions can send only the fields it changes. The others take their defaults."
+  ],
+  "fixed": []
+}

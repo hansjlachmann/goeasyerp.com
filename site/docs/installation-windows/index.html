@@ -67,7 +67,7 @@
           <li>Install <a href="https://www.docker.com/products/docker-desktop/" rel="noopener">Docker Desktop</a> with &ldquo;Use WSL 2&rdquo; checked, restart when asked, and start Docker Desktop until it shows &ldquo;Engine running&rdquo;.</li>
           <li>In PowerShell, run this one line:
 <div class="code"><pre><code>irm https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/scripts/goeasyerp.ps1 | iex</code></pre></div></li>
-          <li>After 2&ndash;3 minutes open <code>http://localhost:8000</code> and create the first user.</li>
+          <li>After 2&ndash;3 minutes open <code>http://localhost:8000</code> and create the first user with the setup token the script shows. The token is also in <code>.env</code>.</li>
         </ol>
         <p>The script works in the folder <code>C:\GoEasyERP</code>. To use another folder, run <code>$env:GOEASYERP_DIR = 'D:\GoEasyERP'</code> before the line. It checks that Docker runs Linux containers, keeps the settings in a file called <code>.env</code> (a new installation gets a random <code>JWT_SECRET</code>), downloads the latest <code>docker-compose.yml</code> and starts GoEasyERP. If it stops with an error, the message says what to fix; then run the line again.</p>
         <h3 id="safe">Is it safe to run?</h3>
@@ -97,6 +97,7 @@ GOEASYERP_ORIGIN=http://&lt;computer name&gt;:8000</code></pre></div>
 Invoke-WebRequest https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/docker-compose.local.yml -OutFile docker-compose.yml
 notepad .env                    # add the lines JWT_SECRET=... and POSTGRES_PASSWORD=... and save
 docker compose up -d</code></pre></div>
+        <p>Without the script, the setup token for the first user is in the log: <code>docker compose logs backend</code>.</p>
 
         <h2 id="upgrade">Upgrade</h2>
         <p>Run the same one line again. It backs the database up into the <code>backups</code> folder when GoEasyERP is running, keeps your <code>.env</code> settings, saves the new <code>docker-compose.yml</code> (the old one stays as <code>docker-compose.yml.bak</code>) and restarts GoEasyERP.</p>
