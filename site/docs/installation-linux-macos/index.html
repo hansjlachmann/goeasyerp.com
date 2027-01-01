@@ -78,7 +78,7 @@
 sudo usermod -aG docker $USER   # log out and in again
 curl -fsSL https://raw.githubusercontent.com/hansjlachmann/goeasyerp/main/scripts/goeasyerp.sh | sh</code></pre></div>
 
-        <p>On both systems, wait 2&ndash;3 minutes, then open <code>http://localhost:8000</code> and create the first user.</p>
+        <p>On both systems, wait 2&ndash;3 minutes, then open <code>http://localhost:8000</code> and create the first user with the setup token the script shows. The token is also in <code>.env</code>.</p>
         <p>The script works in the folder <code>~/goeasyerp</code>. To use another folder, put <code>GOEASYERP_DIR=/srv/goeasyerp</code> before <code>sh</code>, or give the folder as an argument. It checks that Docker runs Linux containers, keeps the settings in a file called <code>.env</code> (a new installation gets a random <code>JWT_SECRET</code>), downloads the latest <code>docker-compose.yml</code> and starts GoEasyERP.</p>
         <h3 id="safe">Is it safe to run?</h3>
         <p>The one line runs a script from the internet with your rights, so it&rsquo;s fair to check it first. The script is public (<a href="https://github.com/hansjlachmann/goeasyerp/blob/main/scripts/goeasyerp.sh" rel="noopener"><code>goeasyerp.sh</code></a>):</p>
@@ -107,6 +107,7 @@ curl -o docker-compose.yml https://raw.githubusercontent.com/hansjlachmann/goeas
 echo "JWT_SECRET=$(openssl rand -hex 32)" &gt; .env
 echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)" &gt;&gt; .env
 docker compose up -d</code></pre></div>
+        <p>Without the script, the setup token for the first user is in the log: <code>docker compose logs backend</code>.</p>
         <p>The <code>&gt;&gt;</code> in the second <code>echo</code> matters: it adds the line to <code>.env</code>, where a single <code>&gt;</code> would overwrite the file.</p>
         <p>To upgrade this way, save the new file over <code>docker-compose.yml</code>, then run <code>docker compose pull</code> and <code>docker compose up -d</code>.</p>
 
@@ -128,6 +129,8 @@ cp prod.env.example prod.env &amp;&amp; chmod 600 prod.env
 # edit prod.env: APP_VERSION, JWT_SECRET, POSTGRES_PASSWORD, BUILDER_DB_PASSWORD
 ./generate-cert.sh            # or put your own certificate into certs/
 scripts/prod.sh pull &amp;&amp; scripts/prod.sh up -d</code></pre></div>
+        <p>Then open the server in a browser and create the first user. The login page asks for a setup token, which the backend writes to its log while there is no user yet:</p>
+<div class="code"><pre><code>scripts/prod.sh logs backend | grep "setup token"</code></pre></div>
         <p>The settings are in <code>prod.env</code>, which is not tracked by git because it holds secrets:</p>
         <table>
           <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>

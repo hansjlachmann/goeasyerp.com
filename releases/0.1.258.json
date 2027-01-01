@@ -1,0 +1,10 @@
+{
+  "version": "0.1.258",
+  "date": "2026-12-28",
+  "new": [
+    "Demo installations: a routine that creates a role for visitors.",
+    "Demo installations: temporary demo users that expire after 24 hours."
+  ],
+  "changed": [],
+  "fixed": []
+}
