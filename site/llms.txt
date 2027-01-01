@@ -8,6 +8,7 @@
 - [Live demo](https://goeasyerp.org/demo/): try it with sample data
 - [Roadmap](https://goeasyerp.org/roadmap/): what is built and what is planned
 - [Release notes](https://goeasyerp.org/releases/): what is new, changed and fixed in each version
+- [Apps](https://goeasyerp.org/apps/): extension apps, available and in development, and how to install or build one
 
 ## Docs
 - [Installation: Kubernetes](https://goeasyerp.org/docs/installation-kubernetes/): manifests, an Ingress and nightly backups

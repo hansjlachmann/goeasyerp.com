@@ -138,7 +138,7 @@ main>section h2{font-size:1.625rem;margin-bottom:1.5rem}
 }
 
 /* Header navigation */
-.header-nav{display:flex;align-items:center;gap:.5rem}
+.header-nav{display:flex;align-items:center;gap:.1rem}
 .header-link[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:.35rem}
 
 /* Documentation pages */
@@ -275,3 +275,15 @@ html[data-theme] .theme-toggle{display:inline-flex}
 
 /* snippet folders such as custom/reports/ must not break inside the word */
 .prose .snippets td code{white-space:nowrap}
+
+/* Apps page */
+.prose .app-cards{list-style:none;padding:0;display:grid;gap:1rem}
+@media (min-width:40rem){.prose .app-cards{grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}}
+.prose .app-card{margin:0;padding:1.25rem;border:1px solid rgba(138,150,163,.5);border-radius:.5rem}
+.prose .app-card h3{margin:0}
+.prose .app-badge{margin:.25rem 0 .75rem;font-size:.9375rem;font-weight:600;color:var(--ink);padding-left:.6rem;border-left:3px solid var(--amber)}
+.app-card dl{margin:0 0 1rem;font-size:.9375rem}
+.app-card dl div{display:grid;grid-template-columns:6.5rem 1fr;gap:.5rem;padding:.3rem 0;border-top:1px solid rgba(138,150,163,.35)}
+.app-card dt{font-weight:600;color:var(--ink)}
+.app-card dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.prose .app-links{margin:0;font-weight:600}
