@@ -73,7 +73,7 @@
       "name": "Can I try it before installing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The live demo is filled with sample data, and you can sign in and try the functions. Open the live demo."
+        "text": "Yes. The live demo is filled with sample data. You create a demo user of your own, without giving your name or e-mail address, and it is valid for 24 hours. Open the live demo."
       }
     },
     {
@@ -113,7 +113,23 @@
       "name": "Can I add my own fields, tables and pages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Extension apps add tables, pages and business logic without changing the base application. Tables, pages and menus are defined in YAML files. See the VS Code extension guide and the extension app template on GitHub."
+        "text": "Yes. Extension apps add tables, pages and business logic without changing the base application. Tables, pages and menus are defined in YAML files. See the apps page, the VS Code extension guide and the extension app template on GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it send electronic invoices (EHF) and make SAF-T files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Both are in development as extension apps: EHF Invoice for Norway, and SAF-T Financial for Norway first, then Denmark. See the apps page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can other programs connect to it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GoEasyERP has an API for reading and entering data, posting and printing. A program signs in with an API token, which gives it only the rights you choose, in one company. Read the API guide on GitHub."
       }
     },
     {
@@ -137,7 +153,7 @@
       "name": "What is not built yet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some periodic functions are still to come, among them depreciation calculation, inventory cost adjustment, revenue recognition and exchange-rate adjustment. See the roadmap."
+        "text": "Importing bank statements and making payment files for the bank are not built yet. SAF-T files and electronic invoices (EHF) are in development. See the roadmap."
       }
     },
     {
@@ -205,7 +221,7 @@
         <h2 id="does-it-run-on-low-powered-hardware">Does it run on low-powered hardware?</h2>
         <p>Yes. GoEasyERP is a single compiled Go program, and it runs on old or low-powered hardware as well as on servers. The live demo runs on a Raspberry Pi 5. Read <a href="/blog/demo-on-raspberry-pi/">how the demo runs on a Raspberry Pi</a>.</p>
         <h2 id="can-i-try-it-before-installing">Can I try it before installing?</h2>
-        <p>Yes. The live demo is filled with sample data, and you can sign in and try the functions. <a href="/demo/">Open the live demo</a>.</p>
+        <p>Yes. The live demo is filled with sample data. You create a demo user of your own, without giving your name or e-mail address, and it is valid for 24 hours. <a href="/demo/">Open the live demo</a>.</p>
         <h2 id="which-languages-does-the-interface-support">Which languages does the interface support?</h2>
         <p>English, Danish and Norwegian, and German and Swedish in beta. Other languages can be added on request.</p>
         <h2 id="can-i-get-my-data-out">Can I get my data out?</h2>
@@ -215,13 +231,17 @@
         <h2 id="does-it-support-several-companies">Does it support several companies?</h2>
         <p>Yes. One installation can hold several companies, with users, roles and permissions.</p>
         <h2 id="can-i-add-my-own-fields-tables-and-pages">Can I add my own fields, tables and pages?</h2>
-        <p>Yes. Extension apps add tables, pages and business logic without changing the base application. Tables, pages and menus are defined in YAML files. See the <a href="/docs/vscode-extension/">VS Code extension guide</a> and the <a href="https://github.com/hansjlachmann/goeasyerp-app-template" target="_blank" rel="noopener noreferrer">extension app template on GitHub</a>.</p>
+        <p>Yes. Extension apps add tables, pages and business logic without changing the base application. Tables, pages and menus are defined in YAML files. See <a href="/apps/">the apps page</a>, the <a href="/docs/vscode-extension/">VS Code extension guide</a> and the <a href="https://github.com/hansjlachmann/goeasyerp-app-template" target="_blank" rel="noopener noreferrer">extension app template on GitHub</a>.</p>
+        <h2 id="can-it-send-electronic-invoices-ehf-and-make-saf-t-files">Can it send electronic invoices (EHF) and make SAF-T files?</h2>
+        <p>Not yet. Both are in development as extension apps: EHF Invoice for Norway, and SAF-T Financial for Norway first, then Denmark. See <a href="/apps/">the apps page</a>.</p>
+        <h2 id="can-other-programs-connect-to-it">Can other programs connect to it?</h2>
+        <p>Yes. GoEasyERP has an API for reading and entering data, posting and printing. A program signs in with an API token, which gives it only the rights you choose, in one company. Read the <a href="https://github.com/hansjlachmann/goeasyerp/blob/main/docs/api.md" target="_blank" rel="noopener noreferrer">API guide on GitHub</a>.</p>
         <h2 id="what-do-the-ai-agents-do-and-where-does-my-data-go">What do the AI agents do, and where does my data go?</h2>
         <p>An AI agent is a user in GoEasyERP with its own mailbox. It reads each e-mail and its attachments and enters a draft document for you to check. To do that, it sends the e-mail, its attachments and the records it looks up to Anthropic. Read the <a href="/docs/ai-agents/">AI agents guide</a>.</p>
         <h2 id="is-it-ready-for-production">Is it ready for production?</h2>
         <p>GoEasyERP is in alpha. The first pilot production is planned for January 2027, and we are looking for more pilot customers. See <a href="/pilot/">pilot customers</a> and the <a href="/roadmap/">roadmap</a>.</p>
         <h2 id="what-is-not-built-yet">What is not built yet?</h2>
-        <p>Some periodic functions are still to come, among them depreciation calculation, inventory cost adjustment, revenue recognition and exchange-rate adjustment. See the <a href="/roadmap/">roadmap</a>.</p>
+        <p>Importing bank statements and making payment files for the bank are not built yet. SAF-T files and electronic invoices (EHF) are in development. See the <a href="/roadmap/">roadmap</a>.</p>
         <h2 id="how-can-i-contribute">How can I contribute?</h2>
         <p>Star the repository on GitHub, report issues and send pull requests. See <a href="/contribute/">how to contribute</a>.</p>
         <h2 id="how-do-i-get-help-or-consulting">How do I get help or consulting?</h2>
